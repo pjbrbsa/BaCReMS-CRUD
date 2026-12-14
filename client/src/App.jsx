@@ -352,7 +352,6 @@ function App() {
             <p>Barangay Certificate Request Management System</p>
           </div>
         </div>
-        <span className="system-label">CRUD MANAGEMENT</span>
       </header>
 
       <main className="main-content">
