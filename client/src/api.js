@@ -20,7 +20,12 @@ export async function apiRequest(path, options = {}) {
       data.error ||
       "Something went wrong. Please try again.";
 
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    error.validationErrors = Array.isArray(data.errors)
+      ? data.errors.map((item) => item.message || item)
+      : [];
+    throw error;
   }
 
   return data;

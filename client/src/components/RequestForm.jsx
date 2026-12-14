@@ -4,42 +4,32 @@ function RequestForm({
   residents,
   certificateTypes,
   staff,
+  fieldErrors,
+  formError,
   handleChange,
   handleSubmit,
-  resetForm,
+  clearForm,
+  closeForm,
   saving,
 }) {
   return (
-    <div className="panel form-panel" id="request-form">
-      <div className="panel-heading">
-        <div>
-          <h3>{editingId ? "Edit Request" : "Add New Request"}</h3>
-          <p>
-            {editingId
-              ? `Updating request #${editingId}`
-              : "Enter the details of the certificate request."}
-          </p>
-        </div>
-
-        {editingId && (
-          <button
-            className="text-button"
-            type="button"
-            onClick={resetForm}
-          >
-            Cancel edit
-          </button>
+    <div className="modal-content">
+      <form onSubmit={handleSubmit} noValidate>
+        {formError && (
+          <div className="alert alert-error" role="alert">
+            {formError}
+          </div>
         )}
-      </div>
-
-      <form onSubmit={handleSubmit}>
         <label htmlFor="resident_id">Resident</label>
         <select
           id="resident_id"
           name="resident_id"
           value={form.resident_id}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(fieldErrors.resident_id)}
+          aria-describedby={
+            fieldErrors.resident_id ? "resident_id-error" : undefined
+          }
         >
           <option value="">Select resident</option>
           {residents.map((resident) => (
@@ -51,6 +41,11 @@ function RequestForm({
             </option>
           ))}
         </select>
+        {fieldErrors.resident_id && (
+          <span className="field-error" id="resident_id-error" role="alert">
+            {fieldErrors.resident_id}
+          </span>
+        )}
 
         <label htmlFor="certificate_type_id">Certificate Type</label>
         <select
@@ -58,7 +53,12 @@ function RequestForm({
           name="certificate_type_id"
           value={form.certificate_type_id}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(fieldErrors.certificate_type_id)}
+          aria-describedby={
+            fieldErrors.certificate_type_id
+              ? "certificate_type_id-error"
+              : undefined
+          }
         >
           <option value="">Select certificate type</option>
           {certificateTypes.map((certificate) => (
@@ -70,6 +70,15 @@ function RequestForm({
             </option>
           ))}
         </select>
+        {fieldErrors.certificate_type_id && (
+          <span
+            className="field-error"
+            id="certificate_type_id-error"
+            role="alert"
+          >
+            {fieldErrors.certificate_type_id}
+          </span>
+        )}
 
         <label htmlFor="staff_id">Assigned Staff</label>
         <select
@@ -77,7 +86,8 @@ function RequestForm({
           name="staff_id"
           value={form.staff_id}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(fieldErrors.staff_id)}
+          aria-describedby={fieldErrors.staff_id ? "staff_id-error" : undefined}
         >
           <option value="">Select staff</option>
           {staff.map((person) => (
@@ -86,6 +96,11 @@ function RequestForm({
             </option>
           ))}
         </select>
+        {fieldErrors.staff_id && (
+          <span className="field-error" id="staff_id-error" role="alert">
+            {fieldErrors.staff_id}
+          </span>
+        )}
 
         <label htmlFor="request_date">Request Date</label>
         <input
@@ -94,9 +109,22 @@ function RequestForm({
           name="request_date"
           value={form.request_date}
           onChange={handleChange}
-          max={new Date().toLocaleDateString("en-CA")}
-          required
+          max={new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Manila",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(new Date())}
+          aria-invalid={Boolean(fieldErrors.request_date)}
+          aria-describedby={
+            fieldErrors.request_date ? "request_date-error" : undefined
+          }
         />
+        {fieldErrors.request_date && (
+          <span className="field-error" id="request_date-error" role="alert">
+            {fieldErrors.request_date}
+          </span>
+        )}
 
         <label htmlFor="purpose_of_request">Purpose of Request</label>
         <textarea
@@ -108,8 +136,22 @@ function RequestForm({
           minLength="3"
           maxLength="150"
           rows="3"
-          required
+          aria-invalid={Boolean(fieldErrors.purpose_of_request)}
+          aria-describedby={
+            fieldErrors.purpose_of_request
+              ? "purpose_of_request-error"
+              : undefined
+          }
         />
+        {fieldErrors.purpose_of_request && (
+          <span
+            className="field-error"
+            id="purpose_of_request-error"
+            role="alert"
+          >
+            {fieldErrors.purpose_of_request}
+          </span>
+        )}
 
         <label htmlFor="request_status">Request Status</label>
         <select
@@ -117,13 +159,21 @@ function RequestForm({
           name="request_status"
           value={form.request_status}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(fieldErrors.request_status)}
+          aria-describedby={
+            fieldErrors.request_status ? "request_status-error" : undefined
+          }
         >
           <option value="Pending">Pending</option>
           <option value="Approved">Approved</option>
         </select>
+        {fieldErrors.request_status && (
+          <span className="field-error" id="request_status-error" role="alert">
+            {fieldErrors.request_status}
+          </span>
+        )}
 
-        <div className="form-actions">
+        <div className="modal-actions">
           <button
             className="primary-button"
             type="submit"
@@ -137,11 +187,20 @@ function RequestForm({
           </button>
 
           <button
-            className="cancel-button"
+            className="secondary-button"
             type="button"
-            onClick={resetForm}
+            onClick={clearForm}
+            disabled={saving}
           >
             Clear
+          </button>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={closeForm}
+            disabled={saving}
+          >
+            Cancel
           </button>
         </div>
       </form>

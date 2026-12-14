@@ -1,5 +1,6 @@
 
 import SearchFilter from "./SearchFilter";
+import RequestRow from "./RequestRow";
 
 function RequestTable({
   requests,
@@ -64,52 +65,13 @@ function RequestTable({
 
             <tbody>
               {requests.map((request) => (
-                <tr key={request.request_id}>
-                  <td>#{request.request_id}</td>
-                  <td>{request.resident_name}</td>
-                  <td>{request.certificate_name}</td>
-                  <td>{request.request_date}</td>
-
-                  <td>
-                    <span
-                      className={`status-badge ${
-                        request.request_status === "Approved"
-                          ? "approved"
-                          : "pending"
-                      }`}
-                    >
-                      {request.request_status}
-                    </span>
-                  </td>
-
-                  <td>
-                    <div className="action-buttons">
-                      <button
-                        className="view-button"
-                        type="button"
-                        onClick={() => viewDetails(request)}
-                      >
-                        View
-                      </button>
-
-                      <button
-                        className="edit-button"
-                        type="button"
-                        onClick={() => startEdit(request)}
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        className="delete-button"
-                        type="button"
-                        onClick={() => handleDelete(request)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <RequestRow
+                  key={request.request_id}
+                  request={request}
+                  viewDetails={viewDetails}
+                  startEdit={startEdit}
+                  handleDelete={handleDelete}
+                />
               ))}
             </tbody>
           </table>

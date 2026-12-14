@@ -1,22 +1,56 @@
-
 :root {
   font-family: Arial, Helvetica, sans-serif;
-  color: #1e293b;
-  background: #f4f7fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --blue-900: #0B2A5B;
+  --blue-700: #1D4ED8;
+  --blue-600: #2563EB;
+  --blue-200: #BFD3F2;
+  --blue-100: #DBEAFE;
+  --blue-50: #EFF6FF;
+  --page-bg: #F3F7FD;
+  --text: #0F172A;
+  --muted: #475569;
+  --white: #FFFFFF;
+
+  --green-text: #166534;
+  --green-bg: #DCFCE7;
+  --amber-text: #7C4A03;
+  --amber-bg: #FEF3C7;
+  --red-text: #991B1B;
+  --red-button: #B91C1C;
+  --red-bg: #FEE2E2;
+  --shadow-color: rgba(11, 42, 91, 0.08);
+  --modal-backdrop: rgba(11, 42, 91, 0.55);
+  --transparent: transparent;
+
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-md: 14px;
+  --font-button: 14px;
+  --font-title: 18px;
+  --font-input-mobile: 16px;
+  --line-height: 1.45;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: var(--text);
+  background: var(--page-bg);
 }
 
 button,
@@ -34,8 +68,13 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--blue-700);
   outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 #root {
