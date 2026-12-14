@@ -300,7 +300,6 @@ app.get("/api/certificate-types", async (req, res) => {
     handleError(err, res, "Could not load certificate types");
   }
 });
-
 app.get("/api/staff", async (req, res) => {
   try {
     const { rows } = await pool.query(
