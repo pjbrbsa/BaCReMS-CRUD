@@ -1,9 +1,11 @@
-
 import pg from "pg";
-import "dotenv/config";
+import dotenv from "dotenv";
 
-export const pool = new pg.Pool({
+dotenv.config();
+
+const { Pool } = pg;
+
+export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
-  max: 3,
 });

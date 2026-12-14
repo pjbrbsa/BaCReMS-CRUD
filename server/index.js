@@ -8,7 +8,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 
 app.get("/", (req, res) => {
   res.json({
-    message: "BaCReMS API is running!"
+    message: "BaCReMS API is running!",
   });
 });
 
@@ -17,13 +17,13 @@ app.get("/api/health", async (req, res) => {
     await pool.query("SELECT NOW()");
     res.json({
       status: "success",
-      message: "Database connected successfully!"
+      message: "Database connected successfully!",
     });
   } catch (error) {
     console.error(error);
     res.status(500).json({
       status: "error",
-      message: "Database connection failed."
+      message: "Database connection failed.",
     });
   }
 });
@@ -43,8 +43,14 @@ function parseId(value) {
 // SR3 / FR7: server-side validation, used by POST and PUT
 function validateRequest(body) {
   const errors = [];
-  const { resident_id, certificate_type_id, staff_id,
-          request_date, purpose_of_request, request_status } = body;
+  const {
+    resident_id,
+    certificate_type_id,
+    staff_id,
+    request_date,
+    purpose_of_request,
+    request_status,
+  } = body;
 
   if (!parseId(resident_id)) errors.push("Resident is required");
   if (!certificate_type_id || String(certificate_type_id).length > 10)
@@ -52,15 +58,17 @@ function validateRequest(body) {
   if (!staff_id || String(staff_id).length > 10)
     errors.push("Staff is required");
 
-  const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(request_date || "") &&
-                 !Number.isNaN(new Date(request_date).getTime());
+  const dateOk =
+    /^\d{4}-\d{2}-\d{2}$/.test(request_date || "") &&
+    !Number.isNaN(new Date(request_date).getTime());
   if (!dateOk) errors.push("Request date must be a valid date");
   else if (request_date > todayPH())
     errors.push("Request date cannot be in the future");
 
   const purpose = (purpose_of_request || "").trim();
   if (purpose.length < 3) errors.push("Purpose must be at least 3 characters");
-  if (purpose.length > 150) errors.push("Purpose must be 150 characters or less");
+  if (purpose.length > 150)
+    errors.push("Purpose must be 150 characters or less");
 
   if (!STATUSES.includes(request_status))
     errors.push("Status must be Pending or Approved");
@@ -80,14 +88,18 @@ const SELECT_REQUESTS = `
   JOIN barangay_staff bs   ON bs.staff_id = r.staff_id`;
 
 async function findRequest(id) {
-  const { rows } = await pool.query(`${SELECT_REQUESTS} WHERE r.request_id = $1`, [id]);
+  const { rows } = await pool.query(
+    `${SELECT_REQUESTS} WHERE r.request_id = $1`,
+    [id]
+  );
   return rows[0];
 }
 
 // SR5: details go to the server log, the user gets a short generic message
 function handleError(err, res, fallbackMessage) {
   console.error(err);
-  if (err.code === "23503") // foreign key violation
+  if (err.code === "23503")
+    // foreign key violation
     return res.status(400).json({
       error: "Please fix the highlighted fields",
       errors: ["Selected resident, certificate type, or staff does not exist"],
@@ -135,7 +147,6 @@ app.post("/api/requests", async (req, res) => {
 
     const request = await findRequest(result.rows[0].request_id);
     res.status(201).json(request);
-
   } catch (err) {
     handleError(err, res, "Could not create the request");
   }
@@ -234,7 +245,6 @@ app.put("/api/requests/:id", async (req, res) => {
 
     const request = await findRequest(id);
     res.json(request);
-
   } catch (err) {
     handleError(err, res, "Could not update the request");
   }
@@ -262,7 +272,6 @@ app.delete("/api/requests/:id", async (req, res) => {
     }
 
     res.status(204).send();
-
   } catch (err) {
     handleError(err, res, "Could not delete the request");
   }
@@ -273,30 +282,39 @@ app.delete("/api/requests/:id", async (req, res) => {
 app.get("/api/residents", async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT resident_id, resident_name FROM resident ORDER BY resident_name");
+      "SELECT resident_id, resident_name FROM resident ORDER BY resident_name"
+    );
     res.json(rows);
-  } catch (err) { handleError(err, res, "Could not load residents"); }
+  } catch (err) {
+    handleError(err, res, "Could not load residents");
+  }
 });
 
 app.get("/api/certificate-types", async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT certificate_type_id, certificate_name FROM certificate_type ORDER BY certificate_name");
+      "SELECT certificate_type_id, certificate_name FROM certificate_type ORDER BY certificate_name"
+    );
     res.json(rows);
-  } catch (err) { handleError(err, res, "Could not load certificate types"); }
+  } catch (err) {
+    handleError(err, res, "Could not load certificate types");
+  }
 });
 
 app.get("/api/staff", async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT staff_id, staff_name FROM barangay_staff ORDER BY staff_name");
+      "SELECT staff_id, staff_name FROM barangay_staff ORDER BY staff_name"
+    );
     res.json(rows);
-  } catch (err) { handleError(err, res, "Could not load staff"); }
+  } catch (err) {
+    handleError(err, res, "Could not load staff");
+  }
 });
 
-// Local: run a normal server. On Vercel: export the app instead.
-if (!process.env.VERCEL) {
-  const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`API running at http://localhost:${PORT}`));
-}
-export default app;
+// ---------- Start Server ----------
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
