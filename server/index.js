@@ -313,7 +313,6 @@ app.get("/api/staff", async (req, res) => {
 });
 
 // ---------- Start Server ----------
-// ---------- Start Server ----------
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => {
