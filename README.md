@@ -164,8 +164,6 @@ On Vercel, set `DATABASE_URL` and `CLIENT_URL` in the **server** project, and `V
 
 ## Screenshots
 
-Save your screenshots in `docs/screenshots/` and keep the file names below.
-
 | Screen | Image |
 |---|---|
 | Request list with search and filter | ![List view](docs/screenshots/list.png) |
