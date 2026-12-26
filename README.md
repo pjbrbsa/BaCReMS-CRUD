@@ -16,8 +16,8 @@ Hosting: **Vercel** (client and server as two projects) + **Supabase** (PostgreS
 
 | Member | Role |
 |---|---|
-| [Member 1 Princess Joy Barbosa] | Back end: Express API routes, server-side validation, Supabase PostgreSQL database, server deployment on Vercel |
-| [Member 2 Marinel Rebuya] | Front end: React pages, forms and dropdowns, client deployment on Vercel, README and screenshots |
+| [Member 1 Princess Joy Barbosa] | Back end: Express API routes, server-side validation, Supabase PostgreSQL database, server deployment on Vercel, README and screenshots |
+| [Member 2 Marinel Rebuya] | Front end: React pages, forms and dropdowns, client deployment on Vercel |
 
 ## Major table structure
 
